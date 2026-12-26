@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Rizuma Massage Home service",
+  "short_name": "Rizuma",
+  "description": "Layanan pijat panggilan profesional 24 jam setiap hari ke rumah, apartemen, dan hotel di seluruh wilayah Jakarta.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#14533D",
+  "background_color": "#F6F8F7",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Rizuma Massage Home service",
+  "description": "Layanan pijat panggilan profesional 24 jam ke rumah, apartemen, dan hotel di seluruh wilayah Jakarta. Pemesanan langsung melalui WhatsApp resmi Rizuma Massage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
