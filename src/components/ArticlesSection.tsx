@@ -53,7 +53,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
         <div
           role="tablist"
           aria-label="Filter wilayah artikel"
-          className="mt-7 flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible"
+          className="no-scrollbar mt-7 flex gap-2 overflow-x-auto pb-1 pr-4 sm:flex-wrap sm:overflow-visible sm:pr-0"
         >
           {FILTER_OPTIONS.map((option) => {
             const isActive = selectedFilter === option.value;
@@ -79,16 +79,26 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
         <div
           data-testid="article-list"
           className={`mt-7 grid grid-cols-1 gap-5 ${
-            visibleArticles.length === 1 ? 'md:max-w-2xl' : 'md:grid-cols-2 lg:grid-cols-3'
+            visibleArticles.length === 1
+              ? 'md:max-w-2xl'
+              : 'md:grid-cols-2 lg:grid-cols-6'
           }`}
         >
-          {visibleArticles.map((article) => {
+          {visibleArticles.map((article, index) => {
             const waHref = buildWhatsAppUrl(formatRegionMessage(article.name));
+            const desktopSpanClass =
+              visibleArticles.length === 5
+                ? index < 3
+                  ? 'lg:col-span-2'
+                  : 'lg:col-span-3'
+                : visibleArticles.length === 1
+                  ? ''
+                  : 'lg:col-span-2';
             return (
               <article
                 key={article.slug}
                 data-testid={`article-card-${article.slug}`}
-                className="flex flex-col rounded-2xl border border-[#DFE7E3] bg-white p-5 transition-colors hover:border-[#14533D]/35 sm:p-6"
+                className={`flex flex-col rounded-2xl border border-[#DFE7E3] bg-white p-5 transition-colors hover:border-[#14533D]/35 sm:p-6 ${desktopSpanClass}`}
               >
                 <p className="text-xs font-semibold text-[#14533D]">
                   {article.name}

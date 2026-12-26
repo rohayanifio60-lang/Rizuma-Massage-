@@ -4,15 +4,16 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const rootDir = import.meta.dirname;
+
 export default defineConfig(() => {
   return {
     base: './',
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets and ensures public/CNAME is copied into dist/ so
-      // relative URLs like "./src/assets/images/..." and custom domain config
-      // resolve cleanly on GitHub Pages and production builds.
+      // Copies src/assets and ensures public/CNAME is copied into dist/,
+      // while excluding workspace-only chat attachments from dist/.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -20,16 +21,20 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-          const cnameSrc = path.resolve(__dirname, 'public/CNAME');
+          const cnameSrc = path.resolve(rootDir, 'public/CNAME');
           const cnameDest = path.resolve(distDir, 'CNAME');
           if (fs.existsSync(distDir) && fs.existsSync(cnameSrc)) {
             fs.copyFileSync(cnameSrc, cnameDest);
+          }
+          const chatAttachmentsDir = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(chatAttachmentsDir)) {
+            fs.rmSync(chatAttachmentsDir, {recursive: true, force: true});
           }
         },
       },
@@ -40,7 +45,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     server: {

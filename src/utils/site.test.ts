@@ -117,6 +117,7 @@ test('file statis GitHub Pages & SEO tersedia di folder public/', () => {
     'public/404.html',
     'public/CNAME',
     'public/og-image.jpg',
+    'public/.nojekyll',
   ];
 
   for (const file of requiredFiles) {
@@ -125,6 +126,17 @@ test('file statis GitHub Pages & SEO tersedia di folder public/', () => {
 
   const cname = fs.readFileSync(path.resolve(root, 'public/CNAME'), 'utf8').trim();
   assert.equal(cname, 'www.rizumamassage.my.id');
+
+  const manifestRaw = fs.readFileSync(path.resolve(root, 'public/manifest.webmanifest'), 'utf8');
+  const manifest = JSON.parse(manifestRaw) as { theme_color: string; short_name: string };
+  assert.equal(manifest.theme_color, '#14533D');
+  assert.ok(manifest.short_name.length <= 12);
+
+  const bottomNav = fs.readFileSync(
+    path.resolve(root, 'src/components/BottomNav.tsx'),
+    'utf8',
+  );
+  assert.equal(/Sparkles/.test(bottomNav), false, 'BottomNav masih memakai ikon Sparkles');
 });
 
 test('tidak ada kata atau nominal harga di seluruh konten situs dan index.html', () => {
